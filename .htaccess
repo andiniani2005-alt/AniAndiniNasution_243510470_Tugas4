@@ -1,0 +1,15 @@
+Options -Indexes
+RewriteEngine On
+
+# 1. Jika mengakses root folder (Tugas4/), arahkan otomatis ke home.php
+DirectoryIndex home.php
+
+# 2. Kalau request ke folder pages atau api, JANGAN diganggu/di-redirect
+RewriteCond %{REQUEST_URI} ^/Tugas4/pages/ [NC]
+RewriteCond %{REQUEST_URI} ^/Tugas4/api/ [NC]
+RewriteRule ^ - [L]
+
+# 3. Router API bawaan tetap diarahkan ke index.php jika file fisiknya tidak ada
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
